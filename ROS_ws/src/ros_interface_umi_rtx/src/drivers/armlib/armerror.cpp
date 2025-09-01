@@ -45,7 +45,7 @@
 #include <ros_interface_umi_rtx/umi-drivers/rtx.h>
 #include <stdio.h>
 
-char* armstrerror(int err)
+const char* armstrerror(int err)
 {
     static char mess[100];
 
@@ -120,7 +120,7 @@ char* armstrerror(int err)
     }
 }
 
-int armperror(char *s) {
+int armperror(const char *s) {
     if (s && *s)
 	return fprintf(stderr,"%s: %s\n",s,armstrerror(armerrno));
     else
